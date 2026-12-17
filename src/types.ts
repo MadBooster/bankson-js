@@ -114,6 +114,59 @@ export interface InboundPaymentResponse {
 
 export type InboundPaymentListResponse = BaseResponse<InboundPaymentResponse>
 
+export type BankAccountTransactionSource = 'camt053' | 'tito' | 'psd2'
+
+export type BankAccountTransactionDirection = 'in' | 'out'
+
+export interface BankAccountTransactionResponse {
+  id: string
+  bank_account: BankAccountResponse
+  bank_account_statement: string | null
+  source: BankAccountTransactionSource
+  booking_date: string
+  value_date: string | null
+  payment_date: string | null
+  /** Signed amount, negative means money out */
+  amount: number
+  currency: string
+  direction: BankAccountTransactionDirection
+  /** Payer for incoming, payee for outgoing transactions */
+  counterparty_name: string | null
+  counterparty_iban: string | null
+  counterparty_bic: string | null
+  reference_number: string | null
+  /** Unstructured remittance lines joined with "\n" */
+  message: string | null
+  end_to_end_id: string | null
+  archive_id: string | null
+  bank_transaction_code: string | null
+  description: string | null
+  created_at: string
+  updated_at: string
+}
+
+export type BankAccountTransactionListResponse = BaseResponse<BankAccountTransactionResponse>
+
+export interface BankAccountTransactionFilters extends PaginationOptions {
+  bank_account?: string | null
+  /** YYYY-MM-DD, inclusive */
+  booking_date_min?: string | null
+  /** YYYY-MM-DD, inclusive */
+  booking_date_max?: string | null
+  direction?: BankAccountTransactionDirection | null
+  /** Absolute value */
+  amount_min?: number | string | null
+  /** Absolute value */
+  amount_max?: number | string | null
+  has_reference?: boolean | null
+  reference_number?: string | null
+  counterparty_iban?: string | null
+  q?: string | null
+  source?: BankAccountTransactionSource | null
+  /** ISO timestamp, incremental sync cursor */
+  updated_after?: string | null
+}
+
 export interface WebhookResponse {
   id: string
   description: string | null
