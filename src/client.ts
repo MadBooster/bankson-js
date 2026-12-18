@@ -2,6 +2,7 @@ import NodeRSA from 'node-rsa'
 
 import ApiKeys from './ext/apikeys.js'
 import BankAccountStatements from './ext/bank-account-statements.js'
+import BankAccountTransactions from './ext/bank-account-transactions.js'
 import BankAccounts from './ext/bank-accounts.js'
 import Certificates from './ext/bank-certificates.js'
 import Calls from './ext/calls.js'
@@ -56,6 +57,7 @@ export default class Client {
   public calls: Calls
   public bankAccounts: BankAccounts
   public bankAccountStatements: BankAccountStatements
+  public bankAccountTransactions: BankAccountTransactions
   public outboundPayments: Payments
   public apikeys: ApiKeys
   public inboundPayments: InboundPayments
@@ -66,6 +68,7 @@ export default class Client {
     this.calls = new Calls(this)
     this.bankAccounts = new BankAccounts(this)
     this.bankAccountStatements = new BankAccountStatements(this)
+    this.bankAccountTransactions = new BankAccountTransactions(this)
     this.outboundPayments = new Payments(this)
     this.apikeys = new ApiKeys(this)
     this.inboundPayments = new InboundPayments(this)
